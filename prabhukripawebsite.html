@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prabhukripa Rooftop | Pure Veg Indian Dining</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cherry:#8B0000;--cherry-mid:#A31515;--cherry-light:#C41E3A;--cherry-pale:#FDF0F0;
+  --butter:#FFF8DC;--butter-mid:#FFE47A;--butter-dark:#D4A017;
+  --cream:#FAF5EE;--cream-dark:#EDE4D3;--white:#FFFFFF;
+  --text-dark:#1A0808;--text-mid:#4A2020;--text-light:#7A5555;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--cream);color:var(--text-dark);line-height:1.6}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--cherry);height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 3rem}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-icon{width:34px;height:34px;background:var(--butter);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px}
+.nav-logo{
+  width:40px;
+  height:40px;
+  object-fit:contain;
+  border-radius:50%;
+}
+.nav-name{color:var(--butter);font-family:Georgia,serif;font-size:1rem;letter-spacing:1.5px}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{color:rgba(255,248,220,.75);text-decoration:none;font-size:.83rem;letter-spacing:.8px;transition:color .2s}
+.nav-links a:hover{color:var(--butter)}
+.nav-cta{background:var(--butter);color:var(--cherry);border:none;padding:.5rem 1.3rem;font-size:.82rem;font-weight:700;letter-spacing:.5px;cursor:pointer;border-radius:4px;transition:background .2s}
+.nav-cta:hover{background:var(--butter-mid)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  background:
+    linear-gradient(
+      rgba(0,0,0,.60),
+      rgba(0,0,0,.60)
+    ),
+    url('rooftop-hero.png');
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:7rem 2rem 5rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;opacity:.08;background-image:repeating-linear-gradient(45deg,var(--butter) 0,var(--butter) 1px,transparent 0,transparent 50%);background-size:28px 28px}
+.hero-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:var(--cherry-light);opacity:.25;filter:blur(80px);top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-content{position:relative;z-index:1}
+.hero-tag{display:inline-block;border:1px solid rgba(255,248,220,.35);color:var(--butter-mid);font-size:.72rem;letter-spacing:4px;padding:.4rem 1.3rem;margin-bottom:1.8rem;text-transform:uppercase;border-radius:30px}
+.hero-title{font-family:Georgia,serif;font-size:clamp(2.4rem,6vw,4.8rem);color:var(--butter);letter-spacing:4px;line-height:1.15;font-weight:normal;margin-bottom:.3rem}
+.hero-title span{display:block;font-size:clamp(1rem,2.5vw,1.6rem);color:rgba(255,228,122,.65);letter-spacing:8px;font-style:italic;margin-top:.3rem}
+.hero-div{width:70px;height:1px;background:var(--butter-mid);margin:1.8rem auto;opacity:.4}
+.hero-desc{color:rgba(255,248,220,.7);font-size:.97rem;max-width:480px;margin:0 auto 2.8rem;line-height:1.9}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-p{background:var(--butter);color:var(--cherry);border:none;padding:.85rem 2.3rem;font-size:.88rem;font-weight:700;letter-spacing:.8px;cursor:pointer;border-radius:4px;text-decoration:none;display:inline-block;transition:background .2s,transform .15s}
+.btn-p:hover{background:var(--butter-mid);transform:translateY(-2px)}
+.btn-o{background:transparent;color:var(--butter);border:1px solid rgba(255,248,220,.45);padding:.85rem 2.3rem;font-size:.88rem;letter-spacing:.8px;cursor:pointer;border-radius:4px;text-decoration:none;display:inline-block;transition:border-color .2s,background .2s}
+.btn-o:hover{border-color:var(--butter);background:rgba(255,248,220,.06)}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:4.5rem;padding-top:2rem;border-top:1px solid rgba(255,248,220,.12);position:relative;z-index:1}
+.stat-num{font-family:Georgia,serif;font-size:2rem;color:var(--butter-mid)}
+.stat-label{font-size:.68rem;color:rgba(255,248,220,.45);letter-spacing:1.8px;text-transform:uppercase;margin-top:3px}
+
+/* ── SECTION COMMON ── */
+.section-label{font-size:.7rem;color:var(--cherry);letter-spacing:3.5px;text-transform:uppercase;margin-bottom:.8rem}
+.section-title{font-family:Georgia,serif;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.3;font-weight:normal;color:var(--text-dark);margin-bottom:1.2rem}
+.section-header{text-align:center;margin-bottom:3rem}
+
+/* ── ABOUT ── */
+.about{padding:6rem 5rem;background:var(--white);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-text .section-text{color:var(--text-light);line-height:1.95;margin-bottom:1.2rem;font-size:.96rem}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2rem}
+.feat{display:flex;align-items:flex-start;gap:12px}
+.feat-icon{width:38px;height:38px;background:var(--cherry-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.feat-title{font-size:.87rem;font-weight:600;color:var(--text-dark);margin-bottom:2px}
+.feat-desc{font-size:.78rem;color:var(--text-light)}
+.about-visual{position:relative}
+.about-card{background:var(--cherry);border-radius:12px;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.about-card-bg{position:absolute;inset:0;opacity:.07;background-image:repeating-linear-gradient(45deg,var(--butter) 0,var(--butter) 1px,transparent 0,transparent 30%);background-size:20px 20px}
+.about-card-content{position:relative;z-index:1;text-align:center;padding:2rem}
+.about-big{font-family:Georgia,serif;font-size:7rem;color:var(--butter);opacity:.12;line-height:1;margin-bottom:-1rem}
+.about-quote{font-family:Georgia,serif;font-size:1.3rem;color:var(--butter);font-style:italic;line-height:1.6;opacity:.85}
+.about-badge{position:absolute;bottom:-16px;right:-16px;width:96px;height:96px;background:var(--butter);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid var(--white)}
+.about-badge .b-num{font-size:1.6rem;font-weight:700;color:var(--cherry);line-height:1}
+.about-badge .b-txt{font-size:.55rem;color:var(--text-light);text-align:center;letter-spacing:.3px;margin-top:2px}
+
+/* ── MENU ── */
+.menu-section{padding:6rem 4rem;background:var(--cream);transition:all .4s ease;}
+.menu-tabs{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem}
+.mtab{padding:.5rem 1.3rem;border:1px solid var(--cream-dark);background:transparent;color:var(--text-light);font-size:.82rem;letter-spacing:.5px;cursor:pointer;border-radius:30px;transition:all .2s;font-family:inherit}
+.mtab.active{background:var(--cherry);color:var(--butter);border-color:var(--cherry)}
+.mtab:hover:not(.active){border-color:var(--cherry);color:var(--cherry)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.2rem}
+.menu-card{background:var(--white);border-radius:10px;padding:1.4rem;border:1px solid var(--cream-dark);display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.menu-card:hover{box-shadow:0 6px 24px rgba(139,0,0,.08);transform:translateY(-2px)}
+.mc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.5rem}
+.mc-name{font-size:.95rem;font-weight:600;color:var(--text-dark);line-height:1.3}
+.mc-price{font-family:Georgia,serif;font-size:1rem;color:var(--cherry);white-space:nowrap;font-weight:600}
+.mc-desc{font-size:.78rem;color:var(--text-light);line-height:1.6;flex:1;margin-bottom:1rem}
+.mc-veg{display:inline-block;width:14px;height:14px;border:1.5px solid #4CAF50;border-radius:3px;position:relative;flex-shrink:0;margin-top:2px}
+.mc-veg::after{content:'';position:absolute;width:6px;height:6px;background:#4CAF50;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.mc-add{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
+.add-btn{background:var(--cherry-pale);color:var(--cherry);border:1px solid rgba(139,0,0,.2);padding:.38rem .9rem;border-radius:4px;cursor:pointer;font-size:.78rem;font-weight:600;letter-spacing:.3px;transition:all .2s;font-family:inherit}
+.add-btn:hover{background:var(--cherry);color:var(--butter)}
+.qty-ctrl{display:flex;align-items:center;gap:.5rem}
+.qty-btn{width:28px;height:28px;background:var(--cherry);color:var(--butter);border:none;border-radius:4px;font-size:1rem;cursor:pointer;font-family:inherit;line-height:1}
+.qty-num{font-size:.9rem;font-weight:600;min-width:20px;text-align:center;color:var(--cherry)}
+
+/* ── CART ── */
+.cart-bar{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--cherry);color:var(--butter);padding:.8rem 2rem;border-radius:40px;display:none;align-items:center;gap:1.5rem;z-index:150;box-shadow:0 8px 32px rgba(139,0,0,.35);cursor:pointer;transition:opacity .3s}
+.cart-bar.show{display:flex}
+.cart-info{font-size:.85rem}
+.cart-info strong{font-size:1rem}
+.cart-view-btn{background:var(--butter);color:var(--cherry);border:none;padding:.45rem 1.2rem;border-radius:30px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit}
+
+/* ── ORDER MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(26,8,8,.6);z-index:300;display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);border-radius:14px;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;display:flex;flex-direction:column}
+.modal-header{background:var(--cherry);padding:1.4rem 1.8rem;border-radius:14px 14px 0 0;display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-family:Georgia,serif;color:var(--butter);font-size:1.2rem;font-weight:normal}
+.modal-close{background:none;border:none;color:var(--butter);font-size:1.5rem;cursor:pointer;line-height:1}
+.modal-body{padding:1.8rem;flex:1}
+.modal-section-title{font-size:.75rem;color:var(--text-light);letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem}
+.cart-items{margin-bottom:1.5rem}
+.cart-item{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid var(--cream-dark);gap:1rem}
+.ci-name{font-size:.88rem;color:var(--text-dark);flex:1}
+.ci-qty{font-size:.8rem;color:var(--text-light)}
+.ci-price{font-size:.9rem;font-weight:600;color:var(--cherry)}
+.ci-remove{background:none;border:none;color:var(--text-light);cursor:pointer;font-size:1.1rem;padding:0 4px}
+.cart-total{background:var(--cream);border-radius:8px;padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.cart-total-label{font-size:.85rem;color:var(--text-light)}
+.cart-total-amt{font-family:Georgia,serif;font-size:1.3rem;color:var(--cherry);font-weight:600}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
+.form-group label{font-size:.78rem;color:var(--text-light);letter-spacing:.5px}
+.form-group input,.form-group textarea,.form-group select{border:1px solid var(--cream-dark);border-radius:6px;padding:.6rem .9rem;font-family:inherit;font-size:.88rem;color:var(--text-dark);outline:none;transition:border-color .2s;background:var(--white)}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--cherry)}
+.form-group textarea{resize:vertical;min-height:70px}
+.order-type{display:flex;gap:.8rem;margin-bottom:1rem}
+.otype{flex:1;padding:.6rem;border:1px solid var(--cream-dark);border-radius:6px;background:transparent;font-family:inherit;font-size:.85rem;cursor:pointer;color:var(--text-mid);transition:all .2s}
+.otype.sel{border-color:var(--cherry);background:var(--cherry-pale);color:var(--cherry);font-weight:600}
+.place-order-btn{width:100%;background:var(--cherry);color:var(--butter);border:none;padding:1rem;border-radius:8px;font-size:.95rem;font-weight:700;letter-spacing:.8px;cursor:pointer;font-family:inherit;transition:background .2s}
+.place-order-btn:hover{background:var(--cherry-mid)}
+.empty-cart{text-align:center;padding:2rem;color:var(--text-light);font-size:.9rem}
+.empty-cart div{font-size:2.5rem;margin-bottom:1rem}
+
+/* ── VISIT ── */
+.visit{padding:6rem 5rem;background:var(--white);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.info-card{background:var(--cream);border-radius:10px;padding:1.5rem;margin-bottom:1.2rem}
+.info-card-title{font-size:.72rem;color:var(--cherry);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:.8rem}
+.info-row{display:flex;align-items:center;gap:10px;margin-bottom:.6rem;font-size:.88rem;color:var(--text-mid)}
+.info-icon{font-size:1rem;flex-shrink:0}
+.hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem .6rem}
+.hours-row{display:flex;justify-content:space-between;font-size:.83rem;color:var(--text-mid);padding:.3rem 0;border-bottom:1px solid var(--cream-dark)}
+.map-box{background:var(--cherry);border-radius:12px;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+.map-icon{font-size:3rem}
+.map-text{font-family:Georgia,serif;color:var(--butter);font-size:1.1rem;text-align:center;letter-spacing:1px}
+.map-sub{color:rgba(255,248,220,.6);font-size:.78rem;text-align:center;letter-spacing:.5px;max-width:220px;line-height:1.6}
+.social-btns{display:flex;gap:.8rem;margin-top:1.5rem}
+.social-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.3rem;border-radius:6px;text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.3px;transition:all .2s}
+.social-btn.ig{background:#E1306C;color:#fff}
+.social-btn.ig:hover{background:#C13584}
+.social-btn.wa{background:#25D366;color:#fff}
+.social-btn.wa:hover{background:#1DA851}
+
+/* ── REVIEWS ── */
+
+.reviews-section{
+  padding:6rem 4rem;
+  background:var(--cream);
+}
+
+.reviews-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;
+}
+
+.review-card{
+  background:var(--white);
+  border:1px solid var(--cream-dark);
+  border-radius:12px;
+  padding:1.5rem;
+}
+
+.review-stars{
+  color:#D4A017;
+  font-size:1.1rem;
+  margin-bottom:.8rem;
+}
+
+.review-card h4{
+  color:var(--cherry);
+  margin-bottom:.5rem;
+}
+
+.review-card p{
+  color:var(--text-light);
+  font-size:.9rem;
+  line-height:1.7;
+}
+
+/* ── FOOTER ── */
+footer{background:var(--cherry);padding:2.5rem 4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-family:Georgia,serif;color:var(--butter);font-size:1.1rem;letter-spacing:2px}
+.footer-mid{color:rgba(255,248,220,.5);font-size:.78rem;text-align:center}
+.footer-veg{display:flex;align-items:center;gap:.5rem;color:var(--butter);font-size:.78rem}
+.veg-icon{width:18px;height:18px;border:2px solid #4CAF50;border-radius:3px;display:flex;align-items:center;justify-content:center}
+.veg-dot{width:8px;height:8px;background:#4CAF50;border-radius:50%}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:0 1.2rem}
+  .nav-links{display:none}
+
+  .nav-name{
+    font-size:.8rem;
+    letter-spacing:.8px;
+  }
+
+  .nav-cta{
+    padding:.45rem .8rem;
+    font-size:.75rem;
+  }
+
+ .hero-stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:.3rem;
+  margin-top:2rem;
+  padding-top:1.2rem;
+}
+
+.hero-stats > div{
+  width:auto;
+  text-align:center;
+}
+
+.stat-num{
+  font-size:1.2rem;
+}
+
+.reviews-section{
+  padding:4rem 1.5rem;
+}
+
+.stat-label{
+  font-size:.45rem;
+  letter-spacing:.5px;
+}
+
+  .about-card{
+    aspect-ratio:auto;
+    min-height:280px;
+  }
+
+  .about-big{
+    font-size:4rem;
+  }
+
+  .about,.visit{
+    grid-template-columns:1fr;
+    padding:4rem 1.5rem;
+    gap:2.5rem;
+  }
+
+  .about-badge{display:none}
+  .menu-section{padding:4rem 1.5rem}
+  footer{flex-direction:column;text-align:center;padding:2rem}
+  .form-row{grid-template-columns:1fr}
+}
+
+/* ── SUCCESS ── */
+.success-screen{text-align:center;padding:2rem 1rem}
+.success-icon{font-size:4rem;margin-bottom:1rem}
+.success-title{font-family:Georgia,serif;font-size:1.6rem;color:var(--cherry);margin-bottom:.5rem}
+.success-sub{color:var(--text-light);font-size:.9rem;line-height:1.7}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#hero">
+  <img src="logo.png" alt="Prabhukripa Rooftop Logo" class="nav-logo">
+  <span class="nav-name">Prabhukripa Rooftop</span>
+</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#order">Order Online</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openCart()">Order Online</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+   <div class="hero-content">
+    <div class="hero-tag">✦ Pure Veg · Rooftop Dining · Kanpur</div>
+    <h1 class="hero-title">
+      Prabhukripa Rooftop
+      <span>Where Every Meal is a Blessing</span>
+    </h1>
+    <div class="hero-div"></div>
+    <p class="hero-desc">Experience the finest pure vegetarian Indian cuisine under the open sky. Rooftop ambiance, soulful flavours, and memories that linger.</p>
+    <div class="hero-btns">
+     <a href="javascript:void(0)" class="btn-p" onclick="openMenu()">🍽️ Explore Menu</a>
+      <a href="#order" class="btn-o" onclick="openCart()">Order Online</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div style="text-align:center">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Pure Veg</div>
+    </div>
+    <div style="text-align:center">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Dishes</div>
+    </div>
+    <div style="text-align:center">
+      <div class="stat-num">★ 4.7</div>
+      <div class="stat-label">Rated</div>
+    </div>
+    <div style="text-align:center">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Years Serving</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text">
+    <div class="section-label">✦ Our Story</div>
+    <h2 class="section-title">A Rooftop Sanctuary for Pure, Soulful Indian Food</h2>
+    <p class="about-text section-text" style="color:var(--text-light);line-height:1.95;margin-bottom:1.2rem;font-size:.96rem">Prabhukripa Rooftop is more than a restaurant — it's a dining experience crafted with devotion. Nestled above the city, we bring you the rich heritage of Indian vegetarian cuisine in an atmosphere that feels like home, yet feels elevated.</p>
+    <p class="about-text section-text" style="color:var(--text-light);line-height:1.95;margin-bottom:1.2rem;font-size:.96rem">Every dish is prepared fresh, with ingredients chosen thoughtfully and recipes passed through generations. No onion, no garlic policy available on request — we respect every palate and every tradition.</p>
+    <div class="about-features">
+      <div class="feat"><div class="feat-icon">🌿</div><div><div class="feat-title">100% Pure Veg</div><div class="feat-desc">No eggs, no meat, ever</div></div></div>
+      <div class="feat"><div class="feat-icon">🏙️</div><div><div class="feat-title">Rooftop Views</div><div class="feat-desc">Dine under the open sky</div></div></div>
+      <div class="feat"><div class="feat-icon">🍳</div><div><div class="feat-title">Fresh & Daily</div><div class="feat-desc">Cooked to order, every time</div></div></div>
+      <div class="feat"><div class="feat-icon">🙏</div><div><div class="feat-title">Sattvik Options</div><div class="feat-desc">No onion-garlic on request</div></div></div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="about-card">
+      <div class="about-card-bg"></div>
+      <div class="about-card-content">
+        <div class="about-big">प्र</div>
+        <div class="about-quote">"Serving with devotion,<br>one plate at a time."</div>
+      </div>
+    </div>
+    <div class="about-badge">
+      <div class="b-num">Est.</div>
+      <div class="b-txt">Kanpur's Finest Rooftop</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-header">
+    <div class="section-label">✦ Our Offerings</div>
+    <h2 class="section-title">Crafted with Love, Served with Pride</h2>
+  </div>
+  <div class="menu-tabs" id="menuTabs"></div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="section-header">
+    <div class="section-label">✦ Guest Reviews</div>
+    <h2 class="section-title">⭐ 4.7 Rating From 1,945+ Happy Guests</h2>
+    <p style="color:var(--text-light);max-width:600px;margin:auto;">
+      Discover why families, food lovers, and visitors choose Prabhukripa Rooftop for memorable dining experiences.
+    </p>
+  </div>
+
+  <div class="reviews-grid">
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <h4>Vegabond</h4>
+      <p>
+        "The ambience and service are excellent. The rooftop atmosphere creates a relaxing and enjoyable dining experience."
+      </p>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <h4>Chand Khan</h4>
+      <p>
+        "A very good place for family dining. The staff is polite, hygiene is maintained, and the overall experience is wonderful."
+      </p>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <h4>Pratishtha Burman</h4>
+      <p>
+        "Very tasty food with excellent service. A perfect rooftop destination for family and friends."
+      </p>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;margin-top:2rem;">
+    <div style="font-size:1.2rem;font-weight:700;color:var(--cherry);">
+      ⭐ 4.7 / 5 Rating
+    </div>
+    <div style="color:var(--text-light);margin-top:.3rem;">
+      Based on 1,945+ Google Reviews
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div>
+    <div class="section-label">✦ Find Us</div>
+    <h2 class="section-title">Come Visit Us</h2>
+    <div class="info-card">
+      <div class="info-card-title">Contact & Location</div>
+      <div class="info-row"><span class="info-icon">📍</span><span>Prabhukripa Rooftop, Kanpur, Uttar Pradesh</span></div>
+      <div class="info-row"><span class="info-icon">📞</span><span>+91 XXXXX XXXXX</span></div>
+      <div class="info-row"><span class="info-icon">📸</span><span>@prabhukriparestaurantrooftop</span></div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">Opening Hours</div>
+      <div class="hours-grid">
+        <div class="hours-row"><span>Mon – Thu</span><span style="color:var(--cherry)">12pm – 10pm</span></div>
+        <div class="hours-row"><span>Fri – Sat</span><span style="color:var(--cherry)">12pm – 11pm</span></div>
+        <div class="hours-row"><span>Sunday</span><span style="color:var(--cherry)">11am – 11pm</span></div>
+        <div class="hours-row"><span>Holidays</span><span style="color:var(--cherry)">11am – 11pm</span></div>
+      </div>
+    </div>
+    <div class="social-btns">
+      <a href="https://www.instagram.com/prabhukriparestaurantrooftop" target="_blank" class="social-btn ig">📸 Instagram</a>
+      <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="social-btn wa">💬 WhatsApp</a>
+    </div>
+  </div>
+  <div>
+    <div class="map-box">
+      <div class="map-icon">📍</div>
+      <div class="map-text">Prabhukripa Rooftop</div>
+      <div class="map-sub">Kanpur, Uttar Pradesh<br>Click below to get directions</div>
+      <a href="https://maps.google.com/?q=Prabhukripa+Rooftop+Kanpur" target="_blank" class="btn-p" style="margin-top:.5rem">Get Directions</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Prabhukripa Rooftop</div>
+  <div class="footer-mid">© 2025 Prabhukripa Rooftop · Kanpur · Pure Vegetarian Dining</div>
+  <div class="footer-veg"><div class="veg-icon"><div class="veg-dot"></div></div>100% Pure Vegetarian</div>
+</footer>
+
+<!-- CART BAR -->
+<div class="cart-bar" id="cartBar" onclick="openCart()">
+  <span class="cart-info"><strong id="cartCount">0</strong> items · ₹<strong id="cartAmt">0</strong></span>
+  <button class="cart-view-btn">View Order ↗</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">🛒 Your Order</span>
+      <button class="modal-close" onclick="closeCart()">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const menu={
+  Starters:[
+    {id:1,n:'Paneer Tikka',p:220,d:'Marinated cottage cheese grilled in tandoor with bell peppers'},
+    {id:2,n:'Hara Bhara Kabab',p:180,d:'Crispy spinach & pea patties with mint chutney'},
+    {id:3,n:'Dahi Ke Sholay',p:200,d:'Crunchy bread parcels stuffed with spiced yogurt filling'},
+    {id:4,n:'Crispy Corn',p:160,d:'Butter-tossed sweet corn with herbs & spices'},
+    {id:5,n:'Veg Seekh Kabab',p:190,d:'Minced vegetable kababs on iron skewers from tandoor'},
+  ],
+  'Main Course':[
+    {id:6,n:'Paneer Butter Masala',p:260,d:'Silky tomato-cream curry with soft paneer cubes'},
+    {id:7,n:'Dal Makhani',p:220,d:'Overnight slow-cooked black lentils in buttery gravy'},
+    {id:8,n:'Shahi Paneer',p:280,d:'Rich cashew-cream royal paneer curry'},
+    {id:9,n:'Malai Kofta',p:260,d:'Soft paneer-potato balls in luxurious cashew sauce'},
+    {id:10,n:'Kadai Paneer',p:250,d:'Bold kadai spices with peppers and cottage cheese'},
+    {id:11,n:'Aloo Gobi Masala',p:200,d:'Rustic potato and cauliflower in spiced gravy'},
+  ],
+  'Breads':[
+    {id:12,n:'Butter Naan',p:40,d:'Soft leavened flatbread with generous butter'},
+    {id:13,n:'Garlic Naan',p:55,d:'Topped with fresh garlic & coriander'},
+    {id:14,n:'Lachha Paratha',p:60,d:'Flaky multi-layered whole wheat bread'},
+    {id:15,n:'Tandoori Roti',p:35,d:'Whole wheat bread from the clay oven'},
+    {id:16,n:'Peshwari Naan',p:70,d:'Stuffed with nuts, coconut and a hint of sweetness'},
+  ],
+  Rice:[
+    {id:17,n:'Veg Dum Biryani',p:240,d:'Fragrant basmati layered with saffron & whole spices'},
+    {id:18,n:'Jeera Rice',p:150,d:'Basmati with cumin seeds and fresh coriander'},
+    {id:19,n:'Peas Pulao',p:170,d:'Aromatic rice with green peas and whole spices'},
+  ],
+  Desserts:[
+    {id:20,n:'Gulab Jamun',p:120,d:'Soft milk-solid dumplings soaked in rose syrup (2 pcs)'},
+    {id:21,n:'Rasmalai',p:150,d:'Chilled cottage cheese discs in chilled saffron milk'},
+    {id:22,n:'Kulfi Falooda',p:180,d:'Traditional ice cream with vermicelli & rose syrup'},
+    {id:23,n:'Gajar Halwa',p:140,d:'Slow-cooked carrot dessert with khoya & nuts'},
+  ],
+  Beverages:[
+    {id:24,n:'Masala Chai',p:60,d:'Freshly brewed spiced Indian tea'},
+    {id:25,n:'Rooftop Special Lassi',p:120,d:'Thick yogurt drink with cardamom & saffron'},
+    {id:26,n:'Fresh Lime Soda',p:80,d:'Sweet or salted — you choose'},
+    {id:27,n:'Rose Sharbat',p:90,d:'Chilled rose petal drink with basil seeds'},
+  ]
+};
+
+let cart={};
+let activeTab=Object.keys(menu)[0];
+let orderType='dine';
+
+function buildTabs(){
+  const tabs=document.getElementById('menuTabs');
+  tabs.innerHTML='';
+  Object.keys(menu).forEach(k=>{
+    const b=document.createElement('button');
+    b.className='mtab'+(k===activeTab?' active':'');
+    b.textContent=k;
+    b.onclick=()=>{activeTab=k;buildTabs();buildGrid()};
+    tabs.appendChild(b);
+  });
+}
+
+function buildGrid(){
+  const g=document.getElementById('menuGrid');
+  g.innerHTML='';
+  menu[activeTab].forEach(item=>{
+    const qty=cart[item.id]||0;
+    const c=document.createElement('div');
+    c.className='menu-card';
+    c.innerHTML=`
+      <div class="mc-top">
+        <div style="display:flex;align-items:flex-start;gap:8px">
+          <div class="mc-veg" style="margin-top:4px"></div>
+          <span class="mc-name">${item.n}</span>
+        </div>
+        <span class="mc-price">₹${item.p}</span>
+      </div>
+      <p class="mc-desc">${item.d}</p>
+      <div class="mc-add">
+        ${qty===0
+          ?`<button class="add-btn" onclick="addItem(${item.id})">+ Add</button>`
+          :`<div class="qty-ctrl">
+              <button class="qty-btn" onclick="removeItem(${item.id})">−</button>
+              <span class="qty-num">${qty}</span>
+              <button class="qty-btn" onclick="addItem(${item.id})">+</button>
+            </div>`
+        }
+        ${qty>0?`<span style="font-size:.78rem;color:var(--text-light)">₹${item.p*qty}</span>`:''}
+      </div>`;
+    g.appendChild(c);
+  });
+}
+
+function addItem(id){
+  cart[id]=(cart[id]||0)+1;
+  refresh();
+}
+
+function removeItem(id){
+  cart[id]=(cart[id]||1)-1;
+  if(cart[id]===0)delete cart[id];
+  refresh();
+}
+
+function refresh(){
+  buildGrid();
+  updateCartBar();
+  if(document.getElementById('modalOverlay').classList.contains('open'))renderModal();
+}
+
+function cartTotal(){
+  let count=0,amt=0;
+  Object.entries(cart).forEach(([id,qty])=>{
+    const item=allItems().find(i=>i.id===+id);
+    if(item){count+=qty;amt+=item.p*qty;}
+  });
+  return{count,amt};
+}
+
+function allItems(){return Object.values(menu).flat()}
+
+function updateCartBar(){
+  const{count,amt}=cartTotal();
+  const bar=document.getElementById('cartBar');
+  document.getElementById('cartCount').textContent=count;
+  document.getElementById('cartAmt').textContent=amt;
+  bar.className='cart-bar'+(count>0?' show':'');
+}
+
+function openCart(){
+  document.getElementById('modalOverlay').classList.add('open');
+  renderModal();
+}
+
+function openMenu(){
+  document.getElementById('menu').scrollIntoView({
+    behavior:'smooth'
+  });
+}
+
+function closeCart(){
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function renderModal(){
+  const body=document.getElementById('modalBody');
+  const{count,amt}=cartTotal();
+  if(count===0){
+    body.innerHTML=`<div class="empty-cart"><div>🛒</div><p>Your cart is empty.<br>Add items from the menu!</p><button class="btn-p" style="margin-top:1.2rem" onclick="closeCart()">Browse Menu</button></div>`;
+    return;
+  }
+  let itemsHtml='';
+  Object.entries(cart).forEach(([id,qty])=>{
+    const item=allItems().find(i=>i.id===+id);
+    if(item){itemsHtml+=`<div class="cart-item"><span class="ci-name">${item.n}</span><span class="ci-qty">× ${qty}</span><span class="ci-price">₹${item.p*qty}</span><button class="ci-remove" onclick="removeItem(${item.id})">✕</button></div>`;}
+  });
+
+  body.innerHTML=`
+    <div class="modal-section-title">Items in your order</div>
+    <div class="cart-items">${itemsHtml}</div>
+    <div class="cart-total">
+      <span class="cart-total-label">Total (${count} items)</span>
+      <span class="cart-total-amt">₹${amt}</span>
+    </div>
+    <div class="modal-section-title">Order Type</div>
+    <div class="order-type" style="margin-bottom:1.5rem">
+      <button class="otype${orderType==='dine'?' sel':''}" onclick="setType('dine')">🍽 Dine In</button>
+      <button class="otype${orderType==='takeaway'?' sel':''}" onclick="setType('takeaway')">🥡 Takeaway</button>
+      <button class="otype${orderType==='delivery'?' sel':''}" onclick="setType('delivery')">🛵 Delivery</button>
+    </div>
+    <div class="modal-section-title">Your Details</div>
+    <div class="form-row">
+      <div class="form-group"><label>Your Name</label><input type="text" id="oName" placeholder="Enter your name"></div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" id="oPhone" placeholder="+91 XXXXX XXXXX"></div>
+    </div>
+    ${orderType==='delivery'?`<div class="form-group"><label>Delivery Address</label><textarea id="oAddr" placeholder="Full address with landmark"></textarea></div>`:''}
+    <div class="form-group"><label>Special Instructions (optional)</label><textarea id="oNote" placeholder="e.g. No onion-garlic, extra spicy, etc." style="min-height:55px"></textarea></div>
+    <button class="place-order-btn" onclick="placeOrder()">Confirm Order · ₹${amt}</button>
+  `;
+}
+
+function setType(t){orderType=t;renderModal()}
+
+function placeOrder(){
+  const name=document.getElementById('oName')?.value.trim();
+  const phone=document.getElementById('oPhone')?.value.trim();
+  if(!name||!phone){alert('Please fill in your name and phone number.');return;}
+  const body=document.getElementById('modalBody');
+  body.innerHTML=`<div class="success-screen"><div class="success-icon">🎉</div><h3 class="success-title">Order Placed!</h3><p class="success-sub">Thank you, <strong>${name}</strong>!<br>We've received your order and will confirm shortly on <strong>${phone}</strong>.<br><br>Sit back and get ready for a delicious meal! 🍽️</p><button class="btn-p" style="margin-top:1.5rem" onclick="resetOrder()">Order Again</button></div>`;
+  cart={};
+  updateCartBar();
+}
+
+function resetOrder(){
+  closeCart();
+  buildGrid();
+}
+
+document.getElementById('modalOverlay').addEventListener('click',function(e){
+  if(e.target===this)closeCart();
+});
+
+buildTabs();
+buildGrid();
+</script>
+</body>
+</html>
